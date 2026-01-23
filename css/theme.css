@@ -1,0 +1,41 @@
+/* 
+   Theme variables for light and dark modes.
+   We use CSS variables so we can easily switch themes by changing a class on the body.
+*/
+
+:root {
+    /* Light Theme (Default) */
+    --bg-color: #f8fafc;
+    --container-bg: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --accent-color: #6366f1;
+    --accent-hover: #4f46e5;
+    --border-color: #e2e8f0;
+    --input-focus: #cbd5e1;
+    --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+    
+    --task-bg: #ffffff;
+    --task-hover: #f1f5f9;
+}
+
+[data-theme="dark"] {
+    /* Dark Theme */
+    --bg-color: #0f172a;
+    --container-bg: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-color: #818cf8;
+    --accent-hover: #a5b4fc;
+    --border-color: #334155;
+    --input-focus: #475569;
+    --card-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+    
+    --task-bg: #1e293b;
+    --task-hover: #334155;
+}

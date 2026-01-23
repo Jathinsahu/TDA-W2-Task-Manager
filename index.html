@@ -3,27 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Task Manager</title>
+    <meta name="description" content="A simple and elegant interactive task manager to help you stay organized.">
+    <title>FocusTask | Interactive Task Manager</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <form id="itemForm">
-        <div class="form-group">
-            <label for="item-name">Item Name</label>
-            <input 
-                type="text" 
-                id="item-name" 
-                name="title"
-                placeholder="Enter item" 
-                required
-            >
-        </div>
+    <div class="container">
+        <header>
+            <h1>FocusTask</h1>
+            <button id="theme-toggle" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌙</button>
+        </header>
 
-        <button type="submit">Add Item</button>
-    </form>
-    <div class="display-items" id="display-items"></div>
+        <main>
+            <!-- Add Task Form -->
+            <form id="task-form" class="task-form">
+                <input 
+                    type="text" 
+                    id="task-input" 
+                    placeholder="Add a new task... (press '/' to focus)" 
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" class="add-btn">Add Task</button>
+            </form>
 
-    <script src="script.js"></script>
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <span>Total: <strong id="stats-total">0</strong></span>
+                <span>Active: <strong id="stats-active">0</strong></span>
+                <span>Completed: <strong id="stats-completed">0</strong></span>
+            </div>
+
+            <!-- Task List -->
+            <ul id="task-list">
+                <!-- Tasks will be injected here by JavaScript -->
+            </ul>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Order is important: utils/storage/ui first, then app -->
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
